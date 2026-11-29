@@ -380,6 +380,52 @@ img { display: block; max-width: 100%; }
     }
   }
 
+  // Body wraps text content + optional media (image) column
+  &__body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    &:has(.project-card__media) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+
+      @media (max-width: 700px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__media {
+    background: #fff;
+    border-radius: $radius;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 140px;
+
+    img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    @media (max-width: 700px) {
+      order: -1;
+      min-height: 0;
+      padding: 1.25rem;
+    }
+  }
+
   &__meta {
     display: flex;
     flex-wrap: wrap;
@@ -531,8 +577,12 @@ img { display: block; max-width: 100%; }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+
+    @media (max-width: 700px) {
+      grid-template-columns: 1fr;
+    }
   }
 }
 
@@ -547,6 +597,11 @@ img { display: block; max-width: 100%; }
   cursor: pointer;
   text-decoration: none;
   color: inherit;
+
+  &--featured {
+    grid-column: 1 / -1;
+    border-color: rgba($accent, 0.25);
+  }
 
   &:hover {
     border-color: rgba($accent, 0.4);
@@ -575,6 +630,73 @@ img { display: block; max-width: 100%; }
     color: $accent;
 
     svg { width: 18px; height: 18px; }
+  }
+
+  // Body wraps text content + optional media (image) column
+  &__body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    &:has(.project-card__media) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+
+      @media (max-width: 700px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__media {
+    background: #fff;
+    border-radius: $radius;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 140px;
+
+    img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    @media (max-width: 700px) {
+      order: -1;
+      min-height: 0;
+      padding: 1.25rem;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $accent;
+    background: $accent-dim;
+    border: 1px solid rgba($accent, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
   }
 
   &__arrow {
@@ -759,6 +881,82 @@ img { display: block; max-width: 100%; }
     flex-wrap: wrap;
   }
 
+  // Two-column body: text + sticky visuals sidebar
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+    align-items: start;
+    padding: 64px 0;
+
+    .project-page__body { padding: 0; }
+
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr;
+      gap: 40px;
+
+      .project-page__aside {
+        position: static;
+        order: -1;
+      }
+    }
+  }
+
+  &__aside {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__logo {
+    background: #fff;
+    border-radius: $radius-lg;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+    }
+  }
+
+  &__shot {
+    margin: 8px 0 16px;
+
+    a {
+      display: block;
+      border-radius: $radius;
+      overflow: hidden;
+      border: 1px solid $border;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      transition: border-color $transition, transform $transition;
+
+      &:hover {
+        border-color: rgba($accent, 0.4);
+        transform: translateY(-2px);
+      }
+
+      &[data-lightbox] { cursor: zoom-in; }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      font-size: 0.8rem;
+      color: $text-muted;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  }
+
   &__body {
     padding: 64px 0;
     max-width: 720px;
@@ -807,6 +1005,72 @@ img { display: block; max-width: 100%; }
       border-radius: 4px;
       color: lighten($accent, 15%);
     }
+  }
+}
+
+// ============================================================
+// LIGHTBOX (built by main.js for a[data-lightbox])
+// ============================================================
+html:has(.lightbox[open]) { overflow: hidden; }
+
+.lightbox {
+  // Native <dialog>: reset UA styles and fill the viewport
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: none;
+  background: transparent;
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  &[open] { display: flex; }
+
+  &::backdrop {
+    background: rgba(8, 8, 14, 0.85);
+    backdrop-filter: blur(4px);
+  }
+
+  &__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: $radius;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  &__close {
+    position: fixed;
+    z-index: 1;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(22, 22, 31, 0.9);
+    color: $text;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color $transition, color $transition;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $accent;
+      color: $accent;
+    }
+  }
+
+  @media (min-width: 861px) {
+    padding: 48px;
   }
 }
 

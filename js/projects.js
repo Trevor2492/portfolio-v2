@@ -6,6 +6,17 @@
 
 const PROJECTS = [
   {
+    id: 'garage-lobster',
+    title: 'Garage Lobster',
+    desc: 'A web app that helps DIYers and car enthusiasts keep helpful logs of their cars\' maintenance and modifications.',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Three.js'],
+    github: 'https://github.com/Trevor2492/garagelobster',
+    live: 'https://garagelobster.vercel.app/',
+    page: 'projects/garage-lobster',
+    featured: true,
+    image: { src: 'img/garageLobsterLogo.png', alt: 'Garage Lobster logo', width: 413, height: 95 },
+  },
+  {
     id: 'meal-planner',
     title: 'Meal Planner App',
     desc: 'Helps users plan daily meals with a randomized list. Firestore as the database for real-time add/remove of meals.',
@@ -23,15 +34,6 @@ const PROJECTS = [
     live: null,
     page: 'projects/amazon-price-checker',
   },
-  {
-    id: 'garage-lobster',
-    title: 'Garage Lobster (Coming Soon!)',
-    desc: 'A web app that that helps DIYers and car enthusiasts keep helpful logs of their cars maintenance and modifications.',
-    tags: ['Next.js', 'Supabase'],
-    github: 'https://github.com/Trevor2492/garagelobster',
-    live: null,
-    page: 'projects/garage-lobster',
-  },
 ];
 
 // SVG icon for all project cards
@@ -45,15 +47,26 @@ function renderProjects() {
   if (!grid) return;
 
   grid.innerHTML = PROJECTS.map(p => `
-    <a href="${p.page}" class="project-card fade-in">
+    <a href="${p.page}" class="project-card${p.featured ? ' project-card--featured' : ''} fade-in">
       <div class="project-card__header">
         <div class="project-card__icon">${FOLDER_ICON}</div>
-        <span class="project-card__arrow">↗</span>
+        <div class="project-card__meta">
+          ${p.featured ? '<span class="project-card__badge"><span aria-hidden="true">★</span> Featured</span>' : ''}
+          <span class="project-card__arrow">↗</span>
+        </div>
       </div>
-      <h3 class="project-card__title">${p.title}</h3>
-      <p class="project-card__desc">${p.desc}</p>
-      <div class="project-card__tags">
-        ${p.tags.map(t => `<span class="project-card__tag">${t}</span>`).join('')}
+      <div class="project-card__body">
+        <div class="project-card__content">
+          <h3 class="project-card__title">${p.title}</h3>
+          <p class="project-card__desc">${p.desc}</p>
+          <div class="project-card__tags">
+            ${p.tags.map(t => `<span class="project-card__tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        ${p.image ? `
+        <div class="project-card__media">
+          <img src="${p.image.src}" alt="${p.image.alt}" width="${p.image.width}" height="${p.image.height}" loading="lazy" />
+        </div>` : ''}
       </div>
     </a>
   `).join('');
