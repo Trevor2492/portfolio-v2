@@ -59,3 +59,28 @@ document.querySelectorAll('.featured__card, .section-title, .contact__title').fo
   el.classList.add('fade-in');
   observer.observe(el);
 });
+
+// ── Lightbox — any <a data-lightbox href="image"> opens the image full width ──
+const lightboxLinks = document.querySelectorAll('a[data-lightbox]');
+if (lightboxLinks.length) {
+  const lightbox = document.createElement('dialog');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = `
+    <button type="button" class="lightbox__close" aria-label="Close image">&times;</button>
+    <img class="lightbox__img" alt="" />`;
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = lightbox.querySelector('.lightbox__img');
+  lightbox.querySelector('.lightbox__close').addEventListener('click', () => lightbox.close());
+  // Clicking the backdrop (outside the image) closes it
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+
+  lightboxLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      lightboxImg.src = link.href;
+      lightboxImg.alt = link.querySelector('img')?.alt || '';
+      lightbox.showModal();
+    });
+  });
+}

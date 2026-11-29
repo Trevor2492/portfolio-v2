@@ -10,7 +10,7 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garage Lobster (Coming Soon!) | Trevor Allen</title>
+  <title>Garage Lobster | Trevor Allen</title>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/img/favicon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
@@ -52,39 +52,59 @@
         <a href="/" class="project-page__back">← Back to Portfolio</a>
         <div class="project-page__tags">
           <span class="project-page__tag">Next.js</span>
+          <span class="project-page__tag">TypeScript</span>
           <span class="project-page__tag">Supabase</span>
+          <span class="project-page__tag">Three.js</span>
         </div>
-        <h1 class="project-page__title">Garage Lobster (Coming Soon!)</h1>
+        <h1 class="project-page__title">Garage Lobster</h1>
         <p class="project-page__sub">
-          Allows for car enthusiasts and DIYers to log and track their vehicle maintenance and modifications.
+          Every car in your garage, fully documented. A home database for car enthusiasts and DIYers to track maintenance, mods and more.
         </p>
         <div class="project-page__links">
-          <a href="https://github.com/Trevor2492/garagelobster" target="_blank" rel="noopener" class="btn btn--ghost">
-            View on GitHub &rarr;
-          </a>
-          <!-- Add live demo btn if applicable -->
-          <!-- <a href="LIVE_URL" target="_blank" rel="noopener" class="btn btn--primary">Live Demo →</a> -->
+          <a href="https://garagelobster.vercel.app/" target="_blank" rel="noopener" class="btn btn--primary">Live Site →</a>
+          <a href="https://github.com/Trevor2492/garagelobster" target="_blank" rel="noopener" class="btn btn--ghost">View on GitHub &rarr;</a>
         </div>
       </div>
     </div>
 
-    <!-- <div class="container">
+    <div class="container">
+      <div class="project-page__layout">
       <div class="project-page__body">
         <h2>Overview</h2>
-        <p>Describe the project, its purpose, and who it's for.</p>
+        <p>
+          Garage Lobster is a home database for DIY car enthusiasts. Instead of keeping oil types, filter part numbers
+          and torque specs scattered across a notes app, you can keep everything about each vehicle in one place.
+          Each user gets their own private garage that holds every vehicle they own.
+        </p>
+
+        <figure class="project-page__shot">
+          <a href="../img/garageLobsterDashboard.png" data-lightbox aria-label="View dashboard screenshot full size">
+            <img src="../img/garageLobsterDashboard.png" alt="Garage Lobster vehicle dashboard showing a 3D render of a Mini Cooper S, its details, and the oil maintenance tab" width="1636" height="890" loading="lazy" />
+          </a>
+          <figcaption>Vehicle dashboard: 3D render, vehicle details and maintenance specs (click to enlarge)</figcaption>
+        </figure>
 
         <h2>Features</h2>
         <ul>
-          <li>Feature one</li>
-          <li>Feature two</li>
-          <li>Feature three</li>
+          <li><strong>Vehicle dashboard</strong>: a rotatable low-poly 3D render of each car</li>
+          <li><strong>Garage switcher</strong>: move between every vehicle you own, or add a new one</li>
+          <li><strong>Maintenance</strong>: oil, transmission and tire specs with DIY details (filters, capacities, torque specs), service records, upcoming services, common issues and recalls</li>
+          <li><strong>Finances</strong>: loan payoff, insurance and registration expirations</li>
+          <li><strong>Drivers</strong>: driver profiles assigned to each vehicle</li>
+          <li><strong>Energy</strong>: fill-up log with MPG and cost per mile</li>
+          <li><strong>Mods wishlist</strong>: parts, vendors, prices and install status</li>
         </ul>
 
         <h2>Tech Stack</h2>
         <ul>
-          <li><code>Supabase</code> — Database</li>
+          <li><code>Next.js</code> (App Router) + <code>TypeScript</code>: framework and routing</li>
+          <li><code>Supabase</code>: authentication and Postgres, with row-level security so each user only sees their own garage</li>
+          <li><code>Tailwind CSS</code> + <code>shadcn/ui</code>: styling and UI components</li>
+          <li><code>Three.js</code>: 3D vehicle renders</li>
+          <li><code>Vercel</code>: hosting</li>
         </ul>
 
+        <!-- TODO: fill in and uncomment
         <h2>Challenges & Learnings</h2>
         <p>What was tricky:</p>
         <p>
@@ -98,9 +118,17 @@
         <p>
           -
         </p>
+        -->
+      </div>
+
+      <aside class="project-page__aside">
+        <div class="project-page__logo">
+          <img src="../img/garageLobsterLogo.png" alt="Garage Lobster logo" width="413" height="95" />
+        </div>
+      </aside>
       </div>
     </div>
-  </main> -->
+  </main>
 
   <footer class="footer">
     <div class="container footer__inner">
